@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hunyuan Automation</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎬 Hunyuan Video Automation</h1>
+      <p class="subtitle">Batch video generation for hunyuanvideo.org</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="control">Control</button>
+      <button class="tab-btn" data-tab="prompts">Prompts</button>
+      <button class="tab-btn" data-tab="settings">Settings</button>
+    </nav>
+
+    <!-- Control Tab -->
+    <div id="control" class="tab-content active">
+      <div class="section">
+        <h2>Queue Status</h2>
+        <div class="status-bar">
+          <div class="progress-container">
+            <div id="progress-bar" class="progress-bar"></div>
+          </div>
+          <div class="status-text">
+            <span id="queue-count">0</span> prompts in queue | 
+            <span id="active-count">0</span> active
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Actions</h2>
+        <div class="button-group">
+          <button id="btn-run" class="btn btn-primary">▶ Run Queue</button>
+          <button id="btn-pause" class="btn btn-warning">⏸ Pause</button>
+          <button id="btn-clear" class="btn btn-danger">🗑 Clear Queue</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Quick Settings</h2>
+        <div class="form-group">
+          <label for="concurrent-prompts">Concurrent Prompts:</label>
+          <input type="number" id="concurrent-prompts" min="1" max="5" value="1" />
+        </div>
+        <div class="form-group">
+          <label for="prompt-delay">Delay Between Prompts (seconds):</label>
+          <input type="number" id="prompt-delay" min="0" max="60" value="2" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Prompts Tab -->
+    <div id="prompts" class="tab-content">
+      <div class="section">
+        <h2>Batch Prompts</h2>
+        <p class="help-text">Enter each prompt on a new line. Separate multiple prompts with a blank line.</p>
+        <textarea id="prompts-input" placeholder="A futuristic city with flying cars...
+
+A peaceful forest with sunlight filtering through trees...
+
+An underwater scene with colorful coral reefs..."></textarea>
+        <div class="button-group">
+          <button id="btn-load-prompts" class="btn btn-secondary">📥 Load from File</button>
+          <button id="btn-save-prompts" class="btn btn-secondary">💾 Save to File</button>
+          <button id="btn-add-to-queue" class="btn btn-primary">➕ Add to Queue</button>
+        </div>
+        <input type="file" id="file-input" accept=".txt" style="display: none;" />
+      </div>
+
+      <div class="section">
+        <h2>Queue Preview</h2>
+        <div id="queue-preview" class="queue-preview">
+          <p class="empty-message">No prompts in queue</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Tab -->
+    <div id="settings" class="tab-content">
+      <div class="section">
+        <h2>Generation Settings</h2>
+        <div class="form-group">
+          <label for="video-duration">Video Duration:</label>
+          <select id="video-duration">
+            <option value="5">5 seconds</option>
+            <option value="10">10 seconds</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="aspect-ratio">Aspect Ratio:</label>
+          <select id="aspect-ratio">
+            <option value="16:9">16:9 (Landscape)</option>
+            <option value="9:16">9:16 (Portrait)</option>
+            <option value="1:1">1:1 (Square)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="save-folder">Save to Folder:</label>
+          <input type="text" id="save-folder" placeholder="e.g., my-project" />
+        </div>
+        <div class="form-group checkbox-group">
+          <input type="checkbox" id="auto-download" checked />
+          <label for="auto-download">Auto Download Videos</label>
+        </div>
+        <div class="form-group checkbox-group">
+          <input type="checkbox" id="auto-rename" checked />
+          <label for="auto-rename">Auto Rename Files</label>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Advanced Settings</h2>
+        <div class="form-group">
+          <label for="max-retries">Max Retries on Failure:</label>
+          <input type="number" id="max-retries" min="1" max="20" value="3" />
+        </div>
+        <div class="form-group">
+          <label for="random-delay">Random Delay (0-10s):</label>
+          <input type="number" id="random-delay" min="0" max="10" value="0" />
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Data Management</h2>
+        <div class="button-group">
+          <button id="btn-export-settings" class="btn btn-secondary">📤 Export Settings</button>
+          <button id="btn-import-settings" class="btn btn-secondary">📥 Import Settings</button>
+          <button id="btn-reset-settings" class="btn btn-danger">🔄 Reset to Defaults</button>
+        </div>
+        <input type="file" id="settings-file-input" accept=".json" style="display: none;" />
+      </div>
+    </div>
+
+    <footer>
+      <p>Version 1.0.0 | Made for hunyuanvideo.org</p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
